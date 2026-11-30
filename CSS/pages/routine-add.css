@@ -1,7 +1,7 @@
 @charset "utf-8";
 
 /* ============ header ============ */
-.routine-add-header {
+#app-header {
     display: grid;
     grid-template-columns: 48px minmax(0, 1fr) auto;
     align-items: center;
@@ -10,16 +10,15 @@
     color: var(--text-main);
 }
 
-.routine-add-header__title {
+#app-header .routine-add-header__title {
     font-size: var(--heading-sm);
     font-weight: normal;
 }
 
-.routine-add-header__back,
-.routine-add-header__cancel {
+#app-header .routine-add-header__back,
+#app-header .routine-add-header__cancel {
     min-width: 48px;
     min-height: 48px;
-    padding: 0;
     border: 0;
     background: transparent;
     color: inherit;
@@ -27,22 +26,573 @@
     cursor: pointer;
 }
 
-.routine-add-header__back {
+#app-header .routine-add-header__back {
     display: grid;
     place-items: center;
     font-size: var(--heading-md);
 }
 
-.routine-add-header__cancel {
+#app-header .routine-add-header__cancel {
     text-align: right;
     font-size: var(--body-md);
     font-weight: normal;
 }
 
-.routine-add-header button:focus-visible {
+#app-header.routine-add-header button:focus-visible {
     outline: 2px solid var(--accent-cyan);
     outline-offset: -3px;
     border-radius: var(--radius-sm);
 }
 
-/* ============  ============ */
+/* ============ main ============ */
+#app.routine-add-page {
+    --routine-form-text-secondary: color-mix(in srgb, var(--text-muted) 75%, var(--text-main));
+
+    display: flex;
+    flex-direction: column;
+    color: var(--text-main);
+}
+
+#app .routine-add-main {
+    flex: 1 0 auto;
+    min-width: 0;
+    padding-block-start: 12px;
+}
+
+#main .routine-form {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+}
+
+#main .routine-form fieldset {
+    min-width: 0;
+    border: 0;
+}
+
+#main .routine-form button {
+    font: inherit;
+    cursor: pointer;
+}
+
+#main .routine-form button:disabled {
+    color: var(--routine-form-text-secondary);
+    cursor: default;
+}
+
+#main .routine-form button:focus-visible,
+#main .routine-form [role="listbox"]:focus-visible,
+.routine-form__actions .routine-form__submit:focus-visible {
+    outline: 2px solid var(--text-main);
+    outline-offset: 2px;
+}
+
+#main .routine-add-page__sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+#main .routine-form__label {
+    display: block;
+    margin-block-end: 8px;
+    font-size: var(--body-md);
+    font-weight: normal;
+    line-height: 1.3;
+}
+
+#main .routine-form__required-mark {
+    font-size: var(--caption-sm);
+    vertical-align: super;
+}
+
+/* ============ 루틴 이름 · 기간 ============ */
+#main .routine-form__name,
+#main .routine-form__period {
+    --field-corner: 8px;
+    --field-border: var(--accent-cyan);
+
+    width: 100%;
+    min-height: 52px;
+    padding: 10px 16px;
+    border: 1px solid var(--field-border);
+    color: var(--text-main);
+    font: inherit;
+
+    /* 잘린 네 모서리에도 대각선 테두리를 그린다. */
+    background:
+        linear-gradient(135deg, var(--field-border) 58%, transparent 58%) top left / var(--field-corner) var(--field-corner) no-repeat,
+        linear-gradient(225deg, var(--field-border) 58%, transparent 58%) top right / var(--field-corner) var(--field-corner) no-repeat,
+        linear-gradient(315deg, var(--field-border) 58%, transparent 58%) bottom right / var(--field-corner) var(--field-corner) no-repeat,
+        linear-gradient(45deg, var(--field-border) 58%, transparent 58%) bottom left / var(--field-corner) var(--field-corner) no-repeat,
+        var(--page-bg);
+    background-origin: border-box;
+    clip-path: polygon(
+        var(--field-corner) 0,
+        calc(100% - var(--field-corner)) 0,
+        100% var(--field-corner),
+        100% calc(100% - var(--field-corner)),
+        calc(100% - var(--field-corner)) 100%,
+        var(--field-corner) 100%,
+        0 calc(100% - var(--field-corner)),
+        0 var(--field-corner)
+    );
+}
+
+#main .routine-form__name:focus-visible,
+#main .routine-form .routine-form__period:focus-visible {
+    outline: 2px solid var(--text-main);
+    outline-offset: -4px;
+}
+
+#main .routine-form__name::placeholder {
+    color: var(--routine-form-text-secondary);
+    opacity: 1;
+}
+
+#main .routine-form__count {
+    display: block;
+    margin-block-start: 6px;
+    color: var(--routine-form-text-secondary);
+    font-size: var(--caption-md);
+    text-align: end;
+}
+
+#main .routine-form__period,
+#main .routine-form__date-picker {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+#main .routine-form__period > img,
+#main .routine-form__date-picker > img {
+    flex: none;
+    filter: brightness(0) invert(1);
+}
+
+#main #routine-period-value {
+    color: var(--routine-form-text-secondary);
+    overflow-wrap: anywhere;
+}
+
+#main .routine-form__period.is-selected #routine-period-value {
+    color: var(--text-main);
+}
+
+/* ============ 반복 주기 · 시간대 · 요일 ============ */
+#main .routine-form__choices {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+#main .routine-form__choice,
+#main .routine-form__monthly-method {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+}
+
+#main .routine-form__choice {
+    flex: 1 1 0;
+    min-width: 44px;
+}
+
+#main .routine-form__choice > input,
+#main .routine-form__monthly-method > input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+}
+
+#main .routine-form__choice > span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 34px;
+    padding: 4px 2px;
+    border: 1px solid var(--accent-cyan);
+    border-radius: var(--radius-sm);
+    color: var(--accent-cyan);
+    font-size: var(--caption-md);
+    text-align: center;
+}
+
+#main .routine-form__choice > input:checked + span {
+    background: var(--accent-cyan);
+    color: var(--page-bg);
+}
+
+#main .routine-form__choice > input:focus-visible + span,
+#main .routine-form__monthly-method:has(> input:focus-visible) {
+    outline: 2px solid var(--text-main);
+    outline-offset: 2px;
+}
+
+#main .routine-form__choice > input:disabled + span {
+    opacity: 0.55;
+}
+
+#main .routine-form__choice > input:disabled,
+#main .routine-form__monthly-method > input:disabled {
+    cursor: default;
+}
+
+#main .routine-form__repeat-details {
+    display: none;
+    margin-block-start: 32px;
+}
+
+#main .routine-form:has(#repeat-weekly:checked) .routine-form__repeat-details--weekly:not([hidden]),
+#main .routine-form:has(#repeat-monthly:checked) .routine-form__repeat-details--monthly:not([hidden]) {
+    display: block;
+}
+
+/* 반응형 시작 — 공간이 부족하면 간격과 상세 설정을 위아래로 배치 */
+#main .routine-form__weekly-controls,
+#main .routine-form__monthly-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 4px 8px;
+}
+
+#main .routine-form__weekdays {
+    flex: 1 1 248px;
+    min-width: 0;
+}
+
+#main .routine-form__monthly-methods {
+    flex: 1 1 230px;
+}
+/* 반응형 끝 */
+
+#main .routine-form__choices--weekdays {
+    gap: 4px;
+}
+
+#main .routine-form__choices--weekdays .routine-form__choice {
+    min-width: 24px;
+}
+
+/* ============ 주간 · 월간 드롭다운 ============ */
+#main .routine-form__week-interval,
+#main .routine-form__month-interval,
+#main .routine-form__dropdown {
+    position: relative;
+}
+
+#main .routine-form__week-interval,
+#main .routine-form__month-interval {
+    --interval-button-width: 44px;
+
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: 6px;
+    font-size: var(--caption-md);
+}
+
+#main .routine-form button:is(
+    .routine-form__week-interval-button,
+    .routine-form__month-interval-button,
+    .routine-form__dropdown-button,
+    .routine-form__date-picker
+) {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-width: 0;
+    min-height: 44px;
+    padding: 4px 6px;
+    border: 1px solid var(--accent-cyan);
+    border-radius: var(--radius-sm);
+    background: var(--page-bg);
+    color: var(--text-main);
+    font-size: var(--caption-md);
+}
+
+#main .routine-form button:is(.routine-form__dropdown-button, .routine-form__date-picker):disabled {
+    color: var(--routine-form-text-secondary);
+}
+
+#main .routine-form__week-interval-button,
+#main .routine-form__month-interval-button {
+    width: var(--interval-button-width);
+}
+
+#main .routine-form__dropdown-button,
+#main .routine-form__date-picker {
+    width: 100%;
+}
+
+#main .routine-form__date-picker > [data-monthly-date-summary] {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+#main .routine-form__week-interval-arrow,
+#main .routine-form__month-interval-arrow,
+#main .routine-form__dropdown-arrow {
+    display: inline-block;
+    flex: none;
+    transform: rotate(-90deg);
+}
+
+#main .routine-form button[aria-expanded="true"] > :is(
+    .routine-form__week-interval-arrow,
+    .routine-form__month-interval-arrow,
+    .routine-form__dropdown-arrow
+) {
+    transform: rotate(90deg);
+}
+
+#main .routine-form__week-interval-options,
+#main .routine-form__month-interval-options,
+#main .routine-form__dropdown-options {
+    position: absolute;
+    z-index: 2;
+    inset-block-start: calc(100% - 1px);
+    inset-inline-start: 0;
+    max-height: 208px;
+    overflow-y: auto;
+    border: 1px solid var(--accent-cyan);
+    border-radius: 0 0 var(--radius-sm) var(--radius-sm);
+    background: var(--page-bg);
+    color: var(--accent-cyan);
+    font-size: var(--caption-md);
+    text-align: center;
+}
+
+#main .routine-form__week-interval-options,
+#main .routine-form__month-interval-options {
+    width: var(--interval-button-width);
+}
+
+#main .routine-form__dropdown-options {
+    width: 100%;
+}
+
+#main .routine-form [role="option"] {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 32px;
+    padding: 4px;
+    cursor: pointer;
+}
+
+#main .routine-form [role="option"][aria-selected="true"] {
+    background: var(--accent-cyan);
+    color: var(--page-bg);
+}
+
+/* ============ 월간 반복 방식 ============ */
+#main .routine-form__monthly-method-row,
+#main .routine-form__monthly-selects {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+#main .routine-form__monthly-method-row + .routine-form__monthly-method-row {
+    margin-block-start: 6px;
+}
+
+#main .routine-form__monthly-method {
+    flex: 0 0 32px;
+    justify-content: center;
+    border-radius: var(--radius-sm);
+}
+
+#main .routine-form__monthly-method::before {
+    width: 12px;
+    height: 12px;
+    border: 1px solid var(--accent-cyan);
+    border-radius: 3px;
+    content: "";
+}
+
+#main .routine-form__monthly-method:has(> input:checked)::before {
+    background: var(--accent-cyan);
+}
+
+#main .routine-form__monthly-method:has(> input:disabled)::before {
+    opacity: 0.55;
+}
+
+#main .routine-form__monthly-method-row > :is(.routine-form__date-picker, .routine-form__monthly-selects),
+#main .routine-form__monthly-selects > .routine-form__dropdown {
+    flex: 1 1 0;
+    min-width: 0;
+}
+
+#main .routine-form [hidden] {
+    display: none;
+}
+
+/* ============ 태그 ============ */
+#main .routine-form__tag-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+#main .routine-form__tag-heading > .routine-form__label {
+    margin-block-end: 0;
+}
+
+#main .routine-form button.routine-form__tag-manage {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    min-height: 44px;
+    padding-inline-start: 8px;
+    border: 0;
+    background: none;
+    color: var(--routine-form-text-secondary);
+    font-size: var(--caption-md);
+}
+
+#main .routine-form__tag-manage .material-symbols-outlined {
+    font-size: var(--caption-md);
+}
+
+#main .routine-form button.routine-form__tag-add {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+    border: 1px solid var(--accent-cyan);
+    border-radius: var(--radius-sm);
+    background: transparent;
+    color: var(--accent-cyan);
+    font-size: var(--body-md);
+}
+
+/* ============ 루틴 생성하기 ============ */
+#app .routine-form__actions {
+    padding-block: 24px max(20px, env(safe-area-inset-bottom));
+}
+
+.routine-form__actions .routine-form__submit {
+    width: 100%;
+    min-height: 48px;
+    padding: 8px 12px;
+    border: 0;
+    border-radius: var(--radius-sm);
+    background: var(--accent-cyan);
+    color: var(--page-bg);
+    font: inherit;
+    font-size: var(--body-md);
+    cursor: pointer;
+}
+
+/* ============ 공통 달력 팝업 (팀원 routine.css) ============ */
+.calendar-dialog {
+    width: min(372px, calc(100% - 32px));
+    max-height: calc(100dvh - 32px);
+    margin: auto;
+    padding: 16px;
+    border: 1px solid var(--accent-cyan);
+    border-radius: var(--radius-sm);
+    background: var(--page-bg);
+    color: var(--text-main);
+    font-size: var(--heading-sm);
+    overflow: auto;
+}
+.calendar-dialog::backdrop {
+    background: rgb(0 0 0 / 60%);
+}
+.calendar-dialog__month {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 10px;
+}
+.calendar-dialog button {
+    font-family: var(--font-ko);
+    min-width: 44px;
+    min-height: 44px;
+    border: 0;
+    border-radius: var(--radius-sm);
+    background: none;
+    color: var(--accent-cyan);
+    font-size: var(--display-sm);
+    cursor: pointer;
+    line-height: 44px;
+}
+.calendar-dialog button:focus-visible {
+    outline: 2px solid var(--accent-cyan);
+}
+.calendar-dialog button:disabled {
+    color: var(--text-muted);
+    cursor: default;
+}
+.calendar-dialog__status {
+    font-size: var(--caption-md);
+}
+.calendar-dialog__table {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+    text-align: center;
+    font-size: var(--body-sm);
+}
+.calendar-dialog__table th {
+    height: 36px;
+    color: var(--text-muted);
+    font-weight: normal;
+}
+.calendar-dialog__table td {
+    height: 40px;
+}
+.calendar-dialog .calendar-dialog__day {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    font-size: var(--body-sm);
+    color: var(--text-main);
+}
+.calendar-dialog .calendar-dialog__day.is-selected {
+    font-weight: 500;
+    border-radius: var(--radius-sm);
+    background: var(--accent-cyan);
+    color: var(--page-bg);
+}
+.calendar-dialog__actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 12px;
+}
+.calendar-dialog .calendar-dialog__cancel {
+    border: 1px solid var(--text-main);
+    background: none;
+    color: var(--text-main);
+    font-size: var(--body-md);
+}
+.calendar-dialog .calendar-dialog__confirm {
+    width: 100%;
+    background: var(--accent-cyan);
+    color: var(--page-bg);
+    font-size: var(--body-md);
+}
