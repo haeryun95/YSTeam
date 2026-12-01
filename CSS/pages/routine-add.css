@@ -450,6 +450,7 @@
     align-items: center;
     justify-content: space-between;
     gap: 8px;
+    min-height: 44px;
 }
 
 #main .routine-form__tag-heading > .routine-form__label {
@@ -457,19 +458,32 @@
 }
 
 #main .routine-form button.routine-form__tag-manage {
+    position: relative;
     display: flex;
     align-items: center;
-    gap: 4px;
-    min-height: 44px;
-    padding-inline-start: 8px;
-    border: 0;
+    justify-content: space-between;
+    gap: 2px;
+    padding: 2px 5px;
+    border: 1px solid var(--text-muted);
+    border-radius: var(--radius-sm);
     background: none;
-    color: var(--routine-form-text-secondary);
-    font-size: var(--caption-md);
+    color: var(--text-muted);
+    font: revert;
+    font-size: var(--body-sm);
+}
+
+/* 팀원 버튼의 외형을 유지하고 투명한 영역을 더해 터치 높이를 확보한다. */
+#main .routine-form__tag-manage::after {
+    position: absolute;
+    inset-inline: -1px;
+    inset-block-start: 50%;
+    height: 44px;
+    transform: translateY(-50%);
+    content: "";
 }
 
 #main .routine-form__tag-manage .material-symbols-outlined {
-    font-size: var(--caption-md);
+    font-size: var(--body-md);
 }
 
 #main .routine-form button.routine-form__tag-add {
