@@ -17,21 +17,37 @@ function initializeRoutineAdd() {
     let openDropdown = null;
     let leavingPage = false;
 
-    const weeklyIntervalDropdown = createDropdown("toggle-week-interval", "week-interval-value", weeklyInterval);
-    const monthlyIntervalDropdown = createDropdown("toggle-month-interval", "month-interval-value", monthlyInterval);
+    const weeklyIntervalDropdown = createDropdown({
+        action: "toggle-week-interval",
+        labelId: "week-interval-value",
+        input: weeklyInterval,
+    });
+    const monthlyIntervalDropdown = createDropdown({
+        action: "toggle-month-interval",
+        labelId: "month-interval-value",
+        input: monthlyInterval,
+    });
     const dropdowns = [
         weeklyIntervalDropdown,
         monthlyIntervalDropdown,
-        createDropdown("toggle-month-week", "month-week-value", monthlyWeek),
-        createDropdown("toggle-month-weekday", "month-weekday-value", form.elements.namedItem("monthWeekday")),
+        createDropdown({
+            action: "toggle-month-week",
+            labelId: "month-week-value",
+            input: monthlyWeek,
+        }),
+        createDropdown({
+            action: "toggle-month-weekday",
+            labelId: "month-weekday-value",
+            input: form.elements.namedItem("monthWeekday"),
+        }),
     ];
 
-    nameInput.addEventListener("input", updateNameCount);
+    nameInput.addEventListener("input", handleNameInput);
     form.addEventListener("change", handleFormChange);
     document.addEventListener("click", handleOutsideDropdownClick);
     getActionButton("go-back").addEventListener("click", handleLeavePage);
     getActionButton("cancel-routine-add").addEventListener("click", handleLeavePage);
-    getActionButton("manage-tags").addEventListener("click", rememberFormBeforeTagManage, { capture: true });
+    getActionButton("manage-tags").addEventListener("click", handleTagManageClick, { capture: true });
     window.addEventListener("pageshow", handlePageShow);
 
     updateNameCount();
@@ -43,6 +59,10 @@ function initializeRoutineAdd() {
 
     function updateNameCount() {
         nameCount.value = `${nameInput.value.length}/${nameInput.maxLength}`;
+    }
+
+    function handleNameInput() {
+        updateNameCount();
     }
 
     function updateRepeatFields() {
@@ -76,28 +96,28 @@ function initializeRoutineAdd() {
         window.history.back();
     }
 
-    function createDropdown(action, labelId, input) {
+    function createDropdown({ action, labelId, input }) {
         const button = getActionButton(action);
         const list = document.getElementById(button.getAttribute("aria-controls"));
         const label = document.getElementById(labelId);
         const options = Array.from(list.querySelectorAll('[role="option"]'));
         const dropdown = { button, list, label, input, options, activeIndex: 0 };
 
-        button.addEventListener("click", () => {
-            if (openDropdown === dropdown) closeDropdown(true);
+        button.addEventListener("click", function handleDropdownButtonClick() {
+            if (openDropdown === dropdown) closeDropdown({ restoreFocus: true });
             else showDropdown(dropdown);
         });
-        button.addEventListener("keydown", (event) => {
+        button.addEventListener("keydown", function handleDropdownButtonKeyDown(event) {
             if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
             event.preventDefault();
             showDropdown(dropdown);
         });
-        list.addEventListener("keydown", (event) => handleDropdownKey(event, dropdown));
-        list.addEventListener("click", (event) => {
+        list.addEventListener("keydown", handleDropdownKeyDown);
+        list.addEventListener("click", function handleDropdownOptionClick(event) {
             const option = event.target.closest('[role="option"]');
-            if (options.includes(option)) selectDropdownOption(dropdown, option);
+            if (options.includes(option)) selectDropdownOption({ dropdown, option });
         });
-        list.addEventListener("focusout", (event) => {
+        list.addEventListener("focusout", function handleDropdownFocusOut(event) {
             if (openDropdown === dropdown && event.relatedTarget !== button &&
                 !list.contains(event.relatedTarget)) {
                 closeDropdown();
@@ -124,11 +144,11 @@ function initializeRoutineAdd() {
         dropdown.list.hidden = false;
         dropdown.button.setAttribute("aria-expanded", "true");
         const selectedIndex = dropdown.options.findIndex((item) => item.dataset.value === dropdown.input.value);
-        highlightDropdownOption(dropdown, Math.max(0, selectedIndex));
+        highlightDropdownOption({ dropdown, index: selectedIndex });
         dropdown.list.focus({ preventScroll: true });
     }
 
-    function highlightDropdownOption(dropdown, index) {
+    function highlightDropdownOption({ dropdown, index }) {
         const lastIndex = dropdown.options.length - 1;
         dropdown.activeIndex = Math.max(0, Math.min(index, lastIndex));
         const activeOption = dropdown.options[dropdown.activeIndex];
@@ -139,26 +159,29 @@ function initializeRoutineAdd() {
         activeOption.scrollIntoView({ block: "nearest", inline: "nearest" });
     }
 
-    function handleDropdownKey(event, dropdown) {
+    function handleDropdownKeyDown(event) {
+        const dropdown = openDropdown;
+        if (!dropdown || event.currentTarget !== dropdown.list) return;
+
         switch (event.key) {
             case "ArrowDown":
-                highlightDropdownOption(dropdown, dropdown.activeIndex + 1);
+                highlightDropdownOption({ dropdown, index: dropdown.activeIndex + 1 });
                 break;
             case "ArrowUp":
-                highlightDropdownOption(dropdown, dropdown.activeIndex - 1);
+                highlightDropdownOption({ dropdown, index: dropdown.activeIndex - 1 });
                 break;
             case "Home":
-                highlightDropdownOption(dropdown, 0);
+                highlightDropdownOption({ dropdown, index: 0 });
                 break;
             case "End":
-                highlightDropdownOption(dropdown, dropdown.options.length - 1);
+                highlightDropdownOption({ dropdown, index: dropdown.options.length - 1 });
                 break;
             case "Enter":
             case " ":
-                selectDropdownOption(dropdown, dropdown.options[dropdown.activeIndex]);
+                selectDropdownOption({ dropdown, option: dropdown.options[dropdown.activeIndex] });
                 break;
             case "Escape":
-                closeDropdown(true);
+                closeDropdown({ restoreFocus: true });
                 break;
             default:
                 return;
@@ -166,12 +189,12 @@ function initializeRoutineAdd() {
         event.preventDefault();
     }
 
-    function selectDropdownOption(dropdown, option) {
+    function selectDropdownOption({ dropdown, option }) {
         dropdown.input.value = option.dataset.value;
-        closeDropdown(true);
+        closeDropdown({ restoreFocus: true });
     }
 
-    function closeDropdown(restoreFocus = false) {
+    function closeDropdown({ restoreFocus = false } = {}) {
         if (!openDropdown) return;
         const dropdown = openDropdown;
         openDropdown = null;
@@ -193,7 +216,7 @@ function initializeRoutineAdd() {
         return Array.from(form.querySelectorAll("input[name]"));
     }
 
-    function rememberFormBeforeTagManage() {
+    function handleTagManageClick() {
         const inputs = getDraftInputs().map(({ name, value, checked }) => ({ name, value, checked }));
         // 현재 방문 기록에 초안을 남겨 태그 관리에서 뒤로 돌아올 때 복원한다.
         window.history.replaceState({
