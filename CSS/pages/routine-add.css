@@ -417,22 +417,31 @@
 
 #main .routine-form__monthly-method {
     flex: 0 0 9em;
-    gap: 6px;
+    gap: 10px;
     border-radius: var(--radius-sm);
     font-size: var(--caption-md);
     cursor: pointer;
 }
 
 #main .routine-form__monthly-method > input {
+    appearance: none;
     flex: none;
     width: 16px;
     height: 16px;
-    accent-color: var(--accent-cyan);
-    color-scheme: dark;
+    border: 1px solid var(--accent-cyan);
+    border-radius: 3px;
+    background-color: transparent;
 }
 
-#main .routine-form__monthly-method:has(> input:checked) {
-    color: var(--accent-cyan);
+#main .routine-form__monthly-method > input:checked {
+    background-color: var(--accent-cyan);
+}
+
+/* 고대비 모드일 때 */
+@media (forced-colors: active) {
+    #main .routine-form__monthly-method > input {
+        appearance: auto;
+    }
 }
 
 #main .routine-form__monthly-method:has(> input:disabled) {
@@ -469,7 +478,7 @@
     justify-content: space-between;
     gap: 2px;
     padding: 2px 5px;
-    border: 1px solid var(--text-muted);
+    border: none;
     border-radius: var(--radius-sm);
     background: none;
     color: var(--text-muted);
