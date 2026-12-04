@@ -46,8 +46,6 @@
 
 /* ============ main ============ */
 #app.routine-add-page {
-    --routine-form-text-secondary: color-mix(in srgb, var(--text-muted) 75%, var(--text-main));
-
     display: flex;
     flex-direction: column;
     color: var(--text-main);
@@ -62,7 +60,14 @@
 #main .routine-form {
     display: flex;
     flex-direction: column;
-    gap: 32px;
+}
+
+#main .routine-form > .routine-form__field + .routine-form__field {
+    margin-block-start: 44px;
+}
+
+#main .routine-form > .routine-form__field:has(> #routine-period-label) {
+    margin-block-start: 24px;
 }
 
 #main .routine-form fieldset {
@@ -76,7 +81,7 @@
 }
 
 #main .routine-form button:disabled {
-    color: var(--routine-form-text-secondary);
+    color: var(--text-main);
     cursor: default;
 }
 
@@ -105,7 +110,7 @@
 }
 
 #main .routine-form__required-mark {
-    font-size: var(--caption-sm);
+    font-size: var(--caption-md);
     vertical-align: super;
 }
 
@@ -122,7 +127,6 @@
     color: var(--text-main);
     font: inherit;
 
-    /* 잘린 네 모서리에도 대각선 테두리를 그린다. */
     background:
         linear-gradient(135deg, var(--field-border) 58%, transparent 58%) top left / var(--field-corner) var(--field-corner) no-repeat,
         linear-gradient(225deg, var(--field-border) 58%, transparent 58%) top right / var(--field-corner) var(--field-corner) no-repeat,
@@ -149,16 +153,18 @@
 }
 
 #main .routine-form__name::placeholder {
-    color: var(--routine-form-text-secondary);
-    opacity: 1;
+    color: var(--text-main);
+    opacity: 0.3;
+    font-size: var(--body-md);
 }
 
 #main .routine-form__count {
     display: block;
-    margin-block-start: 6px;
-    color: var(--routine-form-text-secondary);
-    font-size: var(--caption-md);
+    margin-block-start: 8px;
+    color: var(--text-main);
+    font-size: var(--body-sm);
     text-align: end;
+    opacity: 0.6;
 }
 
 #main .routine-form__period,
@@ -176,8 +182,15 @@
 }
 
 #main #routine-period-value {
-    color: var(--routine-form-text-secondary);
+    color: var(--text-main);
     overflow-wrap: anywhere;
+    font-size: var(--body-md);
+    opacity: 0.3;
+}
+
+#main .routine-form__period > span:nth-of-type(2) {
+    font-size: var(--heading-sm);
+    line-height: 1;
 }
 
 #main .routine-form__period.is-selected #routine-period-value {
@@ -204,8 +217,7 @@
     min-width: 44px;
 }
 
-#main .routine-form__choice > input,
-#main .routine-form__monthly-method > input {
+#main .routine-form__choice > input {
     position: absolute;
     inset: 0;
     width: 100%;
@@ -219,7 +231,7 @@
     align-items: center;
     justify-content: center;
     width: 100%;
-    min-height: 34px;
+    min-height: 44px;
     padding: 4px 2px;
     border: 1px solid var(--accent-cyan);
     border-radius: var(--radius-sm);
@@ -258,31 +270,31 @@
     display: block;
 }
 
-/* 반응형 시작 — 공간이 부족하면 간격과 상세 설정을 위아래로 배치 */
+/* ======== 주간·월간 반복 상세 배치 ======== */
 #main .routine-form__weekly-controls,
 #main .routine-form__monthly-controls {
     display: flex;
-    flex-wrap: wrap;
-    align-items: flex-start;
-    gap: 4px 8px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
 }
 
 #main .routine-form__weekdays {
-    flex: 1 1 248px;
     min-width: 0;
 }
 
-#main .routine-form__monthly-methods {
-    flex: 1 1 230px;
-}
-/* 반응형 끝 */
-
 #main .routine-form__choices--weekdays {
-    gap: 4px;
+    flex-wrap: nowrap;
+    gap: 2px;
 }
 
-#main .routine-form__choices--weekdays .routine-form__choice {
-    min-width: 24px;
+#main .routine-form__choices--weekdays > .routine-form__choice {
+    min-width: 0;
+}
+
+#main .routine-form__choices--weekdays .routine-form__choice > input:focus-visible + span {
+    outline-color: currentColor;
+    outline-offset: -3px;
 }
 
 /* ============ 주간 · 월간 드롭다운 ============ */
@@ -290,17 +302,6 @@
 #main .routine-form__month-interval,
 #main .routine-form__dropdown {
     position: relative;
-}
-
-#main .routine-form__week-interval,
-#main .routine-form__month-interval {
-    --interval-button-width: 44px;
-
-    display: flex;
-    flex: none;
-    align-items: center;
-    gap: 6px;
-    font-size: var(--caption-md);
 }
 
 #main .routine-form button:is(
@@ -324,12 +325,22 @@
 }
 
 #main .routine-form button:is(.routine-form__dropdown-button, .routine-form__date-picker):disabled {
-    color: var(--routine-form-text-secondary);
+    border-color: var(--text-muted);
+    color: color-mix(in srgb, var(--text-muted) 70%, var(--text-main));
 }
 
-#main .routine-form__week-interval-button,
-#main .routine-form__month-interval-button {
-    width: var(--interval-button-width);
+#main .routine-form__date-picker:disabled > img {
+    opacity: 0.65;
+}
+
+#main .routine-form button:is(.routine-form__week-interval-button, .routine-form__month-interval-button) {
+    justify-content: space-between;
+    width: 100%;
+    padding-inline: 12px;
+}
+
+#main .routine-form__interval-value {
+    display: inline-flex;
 }
 
 #main .routine-form__dropdown-button,
@@ -367,6 +378,7 @@
     z-index: 2;
     inset-block-start: calc(100% - 1px);
     inset-inline-start: 0;
+    width: 100%;
     max-height: 208px;
     overflow-y: auto;
     border: 1px solid var(--accent-cyan);
@@ -375,15 +387,6 @@
     color: var(--accent-cyan);
     font-size: var(--caption-md);
     text-align: center;
-}
-
-#main .routine-form__week-interval-options,
-#main .routine-form__month-interval-options {
-    width: var(--interval-button-width);
-}
-
-#main .routine-form__dropdown-options {
-    width: 100%;
 }
 
 #main .routine-form [role="option"] {
@@ -409,29 +412,31 @@
 }
 
 #main .routine-form__monthly-method-row + .routine-form__monthly-method-row {
-    margin-block-start: 6px;
+    margin-block-start: 4px;
 }
 
 #main .routine-form__monthly-method {
-    flex: 0 0 32px;
-    justify-content: center;
+    flex: 0 0 9em;
+    gap: 6px;
     border-radius: var(--radius-sm);
+    font-size: var(--caption-md);
+    cursor: pointer;
 }
 
-#main .routine-form__monthly-method::before {
-    width: 12px;
-    height: 12px;
-    border: 1px solid var(--accent-cyan);
-    border-radius: 3px;
-    content: "";
+#main .routine-form__monthly-method > input {
+    flex: none;
+    width: 16px;
+    height: 16px;
+    accent-color: var(--accent-cyan);
+    color-scheme: dark;
 }
 
-#main .routine-form__monthly-method:has(> input:checked)::before {
-    background: var(--accent-cyan);
+#main .routine-form__monthly-method:has(> input:checked) {
+    color: var(--accent-cyan);
 }
 
-#main .routine-form__monthly-method:has(> input:disabled)::before {
-    opacity: 0.55;
+#main .routine-form__monthly-method:has(> input:disabled) {
+    cursor: default;
 }
 
 #main .routine-form__monthly-method-row > :is(.routine-form__date-picker, .routine-form__monthly-selects),
@@ -472,7 +477,6 @@
     font-size: var(--body-sm);
 }
 
-/* 팀원 버튼의 외형을 유지하고 투명한 영역을 더해 터치 높이를 확보한다. */
 #main .routine-form__tag-manage::after {
     position: absolute;
     inset-inline: -1px;
@@ -517,7 +521,7 @@
     cursor: pointer;
 }
 
-/* ============ 공통 달력 팝업 (팀원 routine.css) ============ */
+/* ============ 공통 달력 팝업 ============ */
 .calendar-dialog {
     width: min(372px, calc(100% - 32px));
     max-height: calc(100dvh - 32px);

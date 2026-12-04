@@ -111,18 +111,19 @@
                             <!-- 반응형 시작 — 주간 반복 간격과 요일 묶음의 줄바꿈 -->
                             <div class="routine-form__weekly-controls">
                                 <div class="routine-form__week-interval">
-                                    <button 
-                                        type="button" 
+                                    <button
+                                        type="button"
                                         class="routine-form__week-interval-button"
                                         data-action="toggle-week-interval"
                                         aria-haspopup="listbox"
                                         aria-controls="week-interval-options"
                                         aria-expanded="false"
                                         aria-labelledby="week-interval-heading week-interval-value week-interval-unit">
-                                        <span id="week-interval-value">1</span>
+                                        <span class="routine-form__interval-value">
+                                            <span id="week-interval-value">1</span><span id="week-interval-unit">주마다</span>
+                                        </span>
                                         <span class="routine-form__week-interval-arrow" aria-hidden="true">&lt;</span>
                                     </button>
-                                    <span id="week-interval-unit">주마다</span>
                                     <ul id="week-interval-options" class="routine-form__week-interval-options" role="listbox" aria-label="주간 반복 간격(주)" tabindex="-1" hidden>
                                         <li id="week-interval-option-1" role="option" data-value="1" aria-selected="true">1</li>
                                         <li id="week-interval-option-2" role="option" data-value="2" aria-selected="false">2</li>
@@ -196,10 +197,11 @@
                                         aria-controls="month-interval-options"
                                         aria-expanded="false"
                                         aria-labelledby="month-interval-heading month-interval-value month-interval-unit">
-                                        <span id="month-interval-value">1</span>
+                                        <span class="routine-form__interval-value">
+                                            <span id="month-interval-value">1</span><span id="month-interval-unit">개월마다</span>
+                                        </span>
                                         <span class="routine-form__month-interval-arrow" aria-hidden="true">&lt;</span>
                                     </button>
-                                    <span id="month-interval-unit">개월마다</span>
                                     <ul id="month-interval-options" class="routine-form__month-interval-options" role="listbox" aria-label="월간 반복 간격(개월)" tabindex="-1" hidden>
                                         <li id="month-interval-option-1" role="option" data-value="1" aria-selected="true">1</li>
                                         <li id="month-interval-option-2" role="option" data-value="2" aria-selected="false">2</li>
@@ -224,7 +226,7 @@
                                     <div class="routine-form__monthly-method-row">
                                         <label class="routine-form__monthly-method">
                                             <input type="radio" name="monthlyMethod" value="dates" checked disabled>
-                                            <span class="routine-add-page__sr-only">일자 지정</span>
+                                            <span>일자 지정</span>
                                         </label>
                                         <button 
                                             type="button" 
@@ -243,7 +245,7 @@
                                     <div class="routine-form__monthly-method-row">
                                         <label class="routine-form__monthly-method">
                                             <input type="radio" name="monthlyMethod" value="ordinal-weekday" disabled>
-                                            <span class="routine-add-page__sr-only">주차&middot;요일 지정</span>
+                                            <span>주차&middot;요일 지정</span>
                                         </label>
                                         <fieldset class="routine-form__monthly-selects" disabled>
                                             <legend class="routine-add-page__sr-only">
