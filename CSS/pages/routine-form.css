@@ -1,5 +1,6 @@
 @charset "utf-8";
 
+/* routine-add/edit 공용 스타일 */
 /* ============ header ============ */
 #app-header {
     display: grid;
@@ -326,11 +327,11 @@
 
 #main .routine-form button:is(.routine-form__dropdown-button, .routine-form__date-picker):disabled {
     border-color: var(--text-muted);
-    color: color-mix(in srgb, var(--text-muted) 70%, var(--text-main));
+    color: var(--text-muted);
 }
 
 #main .routine-form__date-picker:disabled > img {
-    opacity: 0.65;
+    opacity: 0.5;
 }
 
 #main .routine-form button:is(.routine-form__week-interval-button, .routine-form__month-interval-button) {
