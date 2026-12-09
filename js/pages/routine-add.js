@@ -13,6 +13,7 @@ function initializeRoutineAdd() {
     const monthlyMethod = form.elements.namedItem("monthlyMethod");
     const monthlyWeek = form.elements.namedItem("monthWeek");
     const monthlyWeekFields = monthlyWeek.closest("fieldset");
+    const monthlyDateButton = getActionButton("open-monthly-dates");
 
     let openDropdown = null;
     let leavingPage = false;
@@ -79,6 +80,7 @@ function initializeRoutineAdd() {
             radio.disabled = !isMonthly;
         }
 
+        monthlyDateButton.disabled = !isMonthly || monthlyMethod.value !== "dates";
         monthlyWeekFields.disabled = !isMonthly || monthlyMethod.value !== "ordinal-weekday";
     }
 
