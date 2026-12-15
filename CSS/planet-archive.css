@@ -1,0 +1,212 @@
+@charset "utf-8";
+
+/* ============ header ============ */
+#app-header {
+    display: flex;
+    width: 100%;
+    height: 60px;
+    align-items: center;
+}
+#app-header h1 {
+    font-size: var(--heading-sm);
+    font-weight: normal;
+    color: var(--text-main);
+}
+
+/* ============ main ============ */
+/* summary */
+#main .summary {
+    position: relative;
+    width: 100%;
+    min-height: 92.49px;    
+}
+#main .summary::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border: solid transparent;
+    border-width: 24px 14px 14px 125px;
+    border-image: url("../assets/icons/archive-summary-frame.svg")
+        24 14 14 125 stretch;
+    pointer-events: none;
+}
+#main .summary .summary-title {
+    position: absolute;
+    left: 24px;
+    top: 6px;
+    font-size: var(--caption-md);
+    font-weight: normal;
+}
+#main .summary .summary-data {
+    position: absolute;
+    left: 32px;
+    top: 34px;
+    display: flex;
+    gap: 60px;
+}
+#main .summary .summary-data::before,
+#main .summary .summary-data::after {
+    content: '';
+    position: absolute;
+    left: 97.5px;
+    width: 2px;
+    border-radius: 999px;
+    color: var(--accent-cyan);
+    background: currentColor;
+    opacity: 0.4;
+}
+#main .summary .summary-data::before {
+    top: -9px;
+    height: 3.5px;
+    box-shadow: 0 45.5px;
+}
+#main .summary .summary-data::after {
+    top: -3.5px;
+    height: 6px;
+    box-shadow: 0 8px, 0 16px, 0 24px, 0 32px;
+}
+#main .summary .summary-data dt {
+    font-size: var(--caption-md);
+    font-weight: normal;
+}
+#main .summary .summary-data dd {
+    color: var(--text-main);
+}
+#main .summary .summary-data .current-planet {
+    flex: 0 0 64px;
+    text-align: center;
+    white-space: nowrap;
+}
+#main .summary .summary-data .current-planet dt {
+    color: var(--accent-yellow);
+    margin-bottom: 10px;
+}
+#main .summary .summary-data .current-planet dd {
+    width: 96px;
+    margin: 0 -16px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+#main .summary .summary-data .discovered-planets {
+    display: flex;
+    align-items: center;
+    margin-top: -2px;
+}
+#main .summary .summary-data .discovered-planets dt {
+}
+#main .summary .summary-data .discovered-planets dd {
+    margin-left: 22px;
+    margin-top: 2px;
+    font-size: var(--display-sm);
+}
+
+/* filters */
+#main .filter,
+#main .filter .filter-btns,
+#main .filter .filter-btns ul,
+#main .planet-list > .planet-card,
+#main .planet-list .planet-link {
+    clip-path: polygon(
+        var(--cut) 0, calc(100% - var(--cut)) 0,
+        100% var(--cut), 100% calc(100% - var(--cut)),
+        calc(100% - var(--cut)) 100%, var(--cut) 100%,
+        0 calc(100% - var(--cut)), 0 var(--cut)
+    );
+}
+#main .filter {
+    --cut: 7px;
+    width: 100%;
+    height: 40px;
+    margin: 20px 0;
+    padding: 2px;
+    background: var(--accent-cyan);
+}
+#main .filter .filter-btns {
+    --cut: 6px;
+    height: 100%;
+    background: var(--page-bg);
+    padding: 1px;
+}
+#main .filter .filter-btns ul {
+    --cut: 5px;
+    display: flex;
+    height: 100%;
+}
+#main .filter .filter-btns ul li {
+    width: 100%;
+    position: relative;
+}
+#main .filter .filter-btns ul li:has(> a:not(.focus))
++ li:has(> a:not(.focus))::before {
+    content: '';
+    position: absolute;
+    top: 4.5px;
+    bottom: 4.5px;
+    left: 0;
+    border-left: 1px dashed var(--accent-cyan);
+    pointer-events: none;
+    opacity: 0.5;
+}
+#main .filter .filter-btns ul li a {
+    display: block;
+    line-height: 34px;
+    text-align: center;
+    color: var(--text-main);
+    opacity: 0.3;
+}
+#main .filter .filter-btns ul li a.focus {
+    background: var(--accent-cyan);
+    color: var(--page-bg);
+    opacity: 1;
+}
+
+/* planet list */
+#main .planet-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+#main .planet-card {
+    --cut: 10px;
+    display: flex;
+    width: calc((100% - 12px) / 2);
+    height: 220px;
+    padding: 1.5px;
+    background-color: var(--accent-cyan);
+}
+#main .planet-card .planet-link {
+    --cut: 9px;
+    flex: 1;
+    padding: 15px;
+    background-color: var(--page-bg);
+}
+#main .planet-card .planet-link > :not(.planet-number) {
+    text-align: center;
+}
+#main .planet-card .planet-link .planet-number {
+    font-size: var(--heading-sm);
+    color: var(--text-main);
+}
+#main .planet-card .planet-link .planet-image {
+    width: 100%;
+    height: 110px;
+    margin-bottom: 14px;
+    background-position: center;
+    background-size: contain;
+    background-repeat: no-repeat;
+}
+#main .planet-card .planet-link .planet-name {
+    color: var(--text-main);
+    font-size: var(--body-md);
+    margin-bottom: 7px;
+}
+#main .planet-card[data-status="complete"] .planet-status {
+    color: var(--accent-cyan);
+}
+#main .planet-card[data-status="growing"] .planet-status {
+    color: var(--accent-yellow);
+}
+#main .planet-card[data-status="undiscovered"] .planet-status {
+    color: var(--accent-purple);
+}
