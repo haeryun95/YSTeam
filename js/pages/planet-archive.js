@@ -1,59 +1,63 @@
-function initializePlanetArchive() {
+// summary
+function initializePlanetArchive(planets) {
     const 
         nameElement = document.querySelector("[data-current-planet-name]"),
         discoveredElement = document.querySelector("[data-discovered-count]"),
-        totalElement = document.querySelector("[data-total-count]");
+        totalElement = document.querySelector("[data-total-count]"),
+        currentPlanet = planets.find((planet) => planet.status === "growing"),
+        discoveredCount = planets.filter((planet) => planet.discovery === "discovered").length;
 
-    nameElement.textContent = "—";
-    discoveredElement.textContent = "—";
-    totalElement.textContent = "—";
-}
+    nameElement.textContent = currentPlanet ? currentPlanet.name : "—";
+    discoveredElement.textContent = String(discoveredCount).padStart(2, "0");
+    totalElement.textContent = String(planets.length).padStart(2, "0");
 
-initializePlanetArchive();
+    renderPlanetCards(planets);
+};
 
 // Planet-List
 const planets = [
     {
         name: "연꽃잎 행성",
-        image: "../assets/images/planet-ex.png",
+        image: "assets/images/planet-ex.png",
         status: "complete",
         discovery: "discovered"
     },
     {
         name: "진주 산호 행성",
-        image: "../assets/images/planet-ex.png",
+        image: "assets/images/planet-ex.png",
         status: "growing",
         discovery: "discovered"
     },
-    {
-        name: "???",
-        image: "../assets/images/planet-undiscovered.png",
-        status: "undiscovered",
-        discovery: "undiscovered"
-    },
-    {
-        name: "???",
-        image: "../assets/images/planet-undiscovered.png",
-        status: "undiscovered",
-        discovery: "undiscovered"
-    },
-    {
-        name: "???",
-        image: "../assets/images/planet-undiscovered.png",
-        status: "undiscovered",
-        discovery: "undiscovered"
-    },
-    {
-        name: "???",
-        image: "../assets/images/planet-undiscovered.png",
-        status: "undiscovered",
-        discovery: "undiscovered"
-    },
+    // {
+    //     name: "???",
+    //     image: "assets/images/planet-undiscovered.png",
+    //     status: "undiscovered",
+    //     discovery: "undiscovered"
+    // },
+    // {
+    //     name: "???",
+    //     image: "assets/images/planet-undiscovered.png",
+    //     status: "undiscovered",
+    //     discovery: "undiscovered"
+    // },
+    // {
+    //     name: "???",
+    //     image: "assets/images/planet-undiscovered.png",
+    //     status: "undiscovered",
+    //     discovery: "undiscovered"
+    // },
+    // {
+    //     name: "???",
+    //     image: "assets/images/planet-undiscovered.png",
+    //     status: "undiscovered",
+    //     discovery: "undiscovered"
+    // },
 ];
 
+// number
 planets.forEach((planet, index) => {
     planet.number = String(index + 1).padStart(2, "0");
-})
+});
 
 function renderPlanetCards(planets) {
     const
@@ -80,6 +84,33 @@ function renderPlanetCards(planets) {
     });
 
     list.replaceChildren(cards);
-}
+};
 
-renderPlanetCards(planets);
+initializePlanetArchive(planets);
+
+// filter-btns
+const
+    filterLinks = document.querySelectorAll("#main .filter .filter-btns a[data-filter]"),
+    emptyMessage = document.querySelector("#main .planet-list-empty");
+
+filterLinks.forEach((link) => {
+    link.addEventListener("click", (e) => {
+        e.preventDefault();
+
+        filterLinks.forEach((filterLink) => {
+            filterLink.classList.toggle("focus", filterLink === link);
+        });
+
+        const 
+            selectedFilter = link.dataset.filter,
+            visiblePlanets = selectedFilter === "all"
+            ? planets
+            : planets.filter((planet) => planet.discovery === selectedFilter);
+        
+        const showEmptyMessage = selectedFilter === "undiscovered" && visiblePlanets.length === 0;
+        
+        emptyMessage.hidden = !showEmptyMessage;
+
+        renderPlanetCards(visiblePlanets);
+    });
+});
