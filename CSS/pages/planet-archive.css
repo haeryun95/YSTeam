@@ -26,7 +26,7 @@
     inset: 0;
     border: solid transparent;
     border-width: 24px 14px 14px 125px;
-    border-image: url("../assets/icons/archive-summary-frame.svg")
+    border-image: url("../../assets/images/archive-summary-frame.svg")
         24 14 14 125 stretch;
     pointer-events: none;
 }

@@ -1,0 +1,94 @@
+@charset "utf-8";
+
+/* ============ header ============ */
+#app-header {
+    display: flex;
+    width: 100%;
+    height: 60px;
+    align-items: center;
+    margin-left: -20px;
+}
+#app-header a {
+    display: block;
+    width: 48px;
+    height: 48px;
+    line-height: 48px;
+    font-size: var(--heading-md);
+    text-align: center;
+    color: var(--text-main);
+}
+#app-header h1 {
+    font-size: var(--heading-sm);
+    font-weight: normal;
+    color: var(--text-main);
+}
+
+/* ============ main ============ */
+#main section {
+    margin-bottom: 30px;
+}
+#main section:last-child {
+    margin-bottom: 0;
+}
+/* planet navigation */
+#main .planet-navigation {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 49px;
+    margin-top: 21px;
+    justify-content: center;
+}
+#main .planet-navigation h2 {
+    font-size: var(--heading-sm);
+    font-weight: normal;
+    color: var(--text-main);
+}
+#main .planet-navigation .prev-btn,
+#main .planet-navigation .next-btn {
+    display: block;
+    width: 20px;
+    height: 20px;
+    line-height: 22px;
+    text-align: center;
+    font-size: var(--heading-md);
+    color: var(--page-bg);
+    background-color: var(--accent-cyan);
+    border-radius: 3px;
+}
+#main[data-status="undiscovered"] .planet-navigation :is(.prev-btn, .next-btn){
+    background-color: var(--accent-purple);
+}
+
+/* planet image */
+#main .visual {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 372 / 263;
+}
+#main .visual .visual-deco {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    opacity: 0.8;
+}
+#main .visual .planet-image {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 61.8%;
+    aspect-ratio: 1 / 1;
+}
+#main .visual .undiscovered-image {
+    display: none;
+}
+#main[data-status="undiscovered"] .visual :is(.visual-deco, .discovered-image) {
+    display: none;
+}
+#main[data-status="undiscovered"] .visual .undiscovered-image {
+    display: block;
+}
+
+/* detail */
