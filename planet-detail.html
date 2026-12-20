@@ -24,11 +24,11 @@
             <h1>행성 상세 보기</h1>
         </header>
         <!-- main -->
-        <main id="main">
+        <main id="main" data-status="growing">
             <!-- planet navigation -->
             <section class="planet-navigation">
                 <a href="" class="prev-btn" aria-label="이전 행성">&lt;</a>
-                <h2 data-planet-name>연꽃잎 행성</h2>
+                <h2 data-planet-name>행성 이름</h2>
                 <a href="" class="next-btn" aria-label="다음 행성">&gt;</a>
             </section>
             <!-- planet image -->
@@ -39,9 +39,55 @@
             </section>
             <!-- details -->
             <section class="details">
-                <div class="status"></div>
-                <div class="story"></div>
-                <div class="objects"></div>
+                <div class="status">
+                    <h3>상태</h3>
+                    <div class="status-row">
+                        <p class="status-label">성장중</p>
+                        <div class="progress-wrap">
+                            <progress value="50" max="100" aria-label="행성 성장률"></progress>
+                            <span class="progress-percent">50%</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="story">
+                    <h3>행성 스토리</h3>
+                    <p class="story-text discovered-text">
+                        [예시] 지구에서 약 5억 광년 떨어진 곳에 존재하는 토냥이 행성이에요. 곳곳에 토끼굴이 이어지고 토끼풀이 자라며 맑은 옹달샘이 반짝이는 이 행성에는 어떤 생명체가 있을까요..?
+                    </p>
+                    <p class="story-text undiscovered-text">
+                        아직 발견하지 못한 행성이에요.
+                        성장중인 행성을 완성하면 모습을 드러낼 거에요.
+                    </p>
+                </div>
+                <div class="objects">
+                    <h3>오브젝트</h3>
+                    <ul class="object-list">
+                        <li class="object-item" data-unlocked="true">
+                            <div class="object-frame">
+                                <img class="object-image" src="assets/images/object-ex.png" alt="">
+                            </div>
+                            <p class="object-name">옹달샘</p>
+                        </li>
+                        <li class="object-item" data-unlocked="true">
+                            <div class="object-frame">
+                                <img class="object-image" src="assets/images/object-ex.png" alt="">
+                            </div>
+                            <p class="object-name">바위</p>
+                        </li>
+                        <li class="object-item" data-unlocked="false">
+                            <div class="object-frame"></div>
+                            <p class="object-name">???</p>
+                        </li>
+                        <li class="object-item" data-unlocked="false">
+                            <div class="object-frame"></div>
+                            <p class="object-name">???</p>
+                        </li>
+                        <li class="object-item" data-unlocked="false">
+                            <div class="object-frame"></div>
+                            <p class="object-name">???</p>
+                        </li>
+                    </ul>
+                </div>
             </section>
         </main>
     </div>

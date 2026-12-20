@@ -28,30 +28,30 @@ const planets = [
         status: "growing",
         discovery: "discovered"
     },
-    // {
-    //     name: "???",
-    //     image: "assets/images/planet-undiscovered.png",
-    //     status: "undiscovered",
-    //     discovery: "undiscovered"
-    // },
-    // {
-    //     name: "???",
-    //     image: "assets/images/planet-undiscovered.png",
-    //     status: "undiscovered",
-    //     discovery: "undiscovered"
-    // },
-    // {
-    //     name: "???",
-    //     image: "assets/images/planet-undiscovered.png",
-    //     status: "undiscovered",
-    //     discovery: "undiscovered"
-    // },
-    // {
-    //     name: "???",
-    //     image: "assets/images/planet-undiscovered.png",
-    //     status: "undiscovered",
-    //     discovery: "undiscovered"
-    // },
+    {
+        name: "???",
+        image: "assets/images/planet-undiscovered.png",
+        status: "undiscovered",
+        discovery: "undiscovered"
+    },
+    {
+        name: "???",
+        image: "assets/images/planet-undiscovered.png",
+        status: "undiscovered",
+        discovery: "undiscovered"
+    },
+    {
+        name: "???",
+        image: "assets/images/planet-undiscovered.png",
+        status: "undiscovered",
+        discovery: "undiscovered"
+    },
+    {
+        name: "???",
+        image: "assets/images/planet-undiscovered.png",
+        status: "undiscovered",
+        discovery: "undiscovered"
+    },
 ];
 
 // number

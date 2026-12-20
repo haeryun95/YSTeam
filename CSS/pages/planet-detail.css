@@ -25,7 +25,7 @@
 
 /* ============ main ============ */
 #main section {
-    margin-bottom: 30px;
+    margin-bottom: 32px;
 }
 #main section:last-child {
     margin-bottom: 0;
@@ -34,9 +34,9 @@
 #main .planet-navigation {
     display: flex;
     flex-wrap: nowrap;
-    gap: 49px;
-    margin-top: 21px;
-    justify-content: center;
+    max-width: 245px;
+    margin: 21px auto 32px;
+    justify-content: space-between;
 }
 #main .planet-navigation h2 {
     font-size: var(--heading-sm);
@@ -55,8 +55,11 @@
     background-color: var(--accent-cyan);
     border-radius: 3px;
 }
-#main[data-status="undiscovered"] .planet-navigation :is(.prev-btn, .next-btn){
+#main[data-status="undiscovered"] .planet-navigation :is(.prev-btn, .next-btn) {
     background-color: var(--accent-purple);
+}
+#main[data-status="undiscovered"] .planet-navigation h2 {
+    color: var(--accent-purple);
 }
 
 /* planet image */
@@ -92,3 +95,151 @@
 }
 
 /* detail */
+#main .details > div {
+    position: relative;
+    padding: 19px 22px;
+    margin-bottom: 9px;
+}
+#main .details > div:last-child {
+    margin-bottom: 0;
+}
+#main .details > div::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: 10px solid transparent;
+    border-image: url("../../assets/images/planet-detail-panel-frame.svg") 10 stretch;
+    pointer-events: none;
+}
+#main[data-status="undiscovered"] .details > div::before {
+    border-image: url("../../assets/images/planet-detail-panel-frame-undiscovered.svg") 10 stretch;
+}
+#main .details > div h3 {
+    font-size: var(--body-sm);
+    font-weight: normal;
+    margin-bottom: 10px;
+}
+
+#main[data-status="undiscovered"] .details {
+    color: var(--accent-purple);
+}
+
+/* status */
+#main .status .status-row {
+    --status-gap: clamp(6px, 3vw, 12px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--status-gap);
+}
+#main[data-status="growing"] .status .status-row {
+    color: var(--accent-yellow);
+}
+#main .status .status-row .status-label {
+    font-size: var(--body-md);
+}
+#main .status .status-row .progress-wrap {
+    --progress-color: var(--accent-cyan);
+    display: contents;
+}
+#main[data-status="growing"] .status .status-row .progress-wrap {
+    --progress-color: var(--accent-yellow);
+}
+#main[data-status="undiscovered"] .status .status-row .progress-wrap {
+    display: none;
+}
+#main .status .status-row .progress-wrap progress {
+    --segment-width: calc((100% - 38px) / 20);
+    appearance: none;
+    flex: 0 1 218px;
+    min-width: 0;
+    height: 18px;
+    border: 0;
+    box-shadow:
+        inset 0 1px var(--progress-color),
+        inset 0 -1px var(--progress-color);
+    background: repeating-linear-gradient(
+        to right,
+        var(--progress-color) 0 1px,
+        transparent 1px calc(var(--segment-width) - 1px),
+        var(--progress-color) calc(var(--segment-width) - 1px) var(--segment-width),
+        transparent var(--segment-width) calc(var(--segment-width) + 2px)
+    );
+    mask-image: repeating-linear-gradient(
+        to right,
+        #000 0 var(--segment-width),
+        transparent var(--segment-width) calc(var(--segment-width) + 2px)
+    );
+}
+#main .progress-wrap progress::-webkit-progress-bar {
+    background: transparent;
+}
+#main .progress-wrap progress::-webkit-progress-value {
+    background: var(--progress-color);
+}
+#main .progress-wrap progress::-moz-progress-bar {
+    background: var(--progress-color);
+}
+#main .status .status-row .progress-wrap .progress-percent {
+    font-size: var(--heading-sm);
+}
+
+/* story */
+#main .story .story-text {
+    color: var(--text-main);
+    line-height: 1.6;
+}
+#main .story .undiscovered-text {
+    display: none;
+}
+#main[data-status="undiscovered"] .story .discovered-text {
+    display: none;
+}
+#main[data-status="undiscovered"] .story .undiscovered-text {
+    display: block;
+}
+
+/* object */
+#main .objects .object-list {
+    display: flex;
+    justify-content: space-between;
+    gap: 6px;
+}
+#main .objects .object-list .object-item {
+    flex: 0 1 55px;
+    min-width: 0;
+}
+#main .objects .object-list .object-item[data-unlocked="false"] {
+    opacity: 0.3;
+}
+#main .objects .object-list .object-item .object-frame {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    margin-bottom: 7px;
+}
+#main .objects .object-list .object-item .object-frame::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: 10px solid transparent;
+    border-image: url("../../assets/images/planet-detail-panel-frame.svg") 10 stretch;
+    border-image-width: 18.182%;
+    pointer-events: none;
+}
+#main[data-status="undiscovered"] .objects .object-list .object-item .object-frame::before {
+    border-image-source: url("../../assets/images/planet-detail-panel-frame-undiscovered.svg");
+}
+#main .objects .object-list .object-item .object-frame .object-image {
+    position: absolute;
+    width: 100%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    object-fit: contain;
+}
+#main .objects .object-list .object-item .object-name {
+    font-size: var(--caption-sm);
+    color: var(--text-main);
+    text-align: center;
+}
