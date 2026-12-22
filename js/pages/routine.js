@@ -612,6 +612,16 @@
     }
 
     document.querySelector("#main").addEventListener("click", handleCompleteRoutine);
+    const cardTemplate = document.getElementById("routine-card-template");
+    const pendingList = document.getElementById("pending-list");
+    for (const routine of RoutineService.getRoutines()) {
+        const card = cardTemplate.content.firstElementChild.cloneNode(true);
+        card.dataset.routineId = routine.id;
+        card.querySelector(".routine-card__title").textContent = routine.name;
+        card.querySelector(".routine-card__schedule").textContent = routine.schedule;
+        card.querySelector(".routine-card__menu").setAttribute("aria-label", routine.name + " 더보기");
+        pendingList.append(card);
+    }
     initializeRoutineProgress();
 
     function focusTag(id, action = "move-tag") {

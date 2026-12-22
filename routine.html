@@ -71,48 +71,19 @@
                     <p class="section-count" aria-live="polite" aria-atomic="true">총 <span data-pending-count>4</span>개
                     </p>
                 </div>
-                <ul class="routine-list" id="pending-list">
-                    <li class="routine-card" data-routine-id="routine-1">
-                        <button type="button" class="routine-card__complete" data-action="complete-routine"
-                            aria-label="물 마시기 완료하기">
+                <ul class="routine-list" id="pending-list"></ul>
+                <template id="routine-card-template">
+                    <li class="routine-card">
+                        <button type="button" class="routine-card__complete" data-action="complete-routine">
                             <img class="routine-card__icon" src="assets/icons/routine-icon.png" alt="">
-                            <span class="routine-card__title">물 마시기</span>
-                            <span class="routine-card__schedule">매일 · 오전</span>
+                            <span class="routine-card__title"></span>
+                            <span class="routine-card__schedule"></span>
                         </button>
-                        <button type="button" class="routine-card__menu" data-action="open-routine-menu"
-                            aria-label="물 마시기 더보기"><span aria-hidden="true">···</span></button>
-                    </li>
-                    <li class="routine-card" data-routine-id="routine-2">
-                        <button type="button" class="routine-card__complete" data-action="complete-routine"
-                            aria-label="책 읽기 완료하기">
-                            <img class="routine-card__icon" src="assets/icons/routine-icon.png" alt="">
-                            <span class="routine-card__title">책 읽기</span>
-                            <span class="routine-card__schedule">월, 수, 금 · 종일</span>
+                        <button type="button" class="routine-card__menu" data-action="open-routine-menu">
+                            <span aria-hidden="true">···</span>
                         </button>
-                        <button type="button" class="routine-card__menu" data-action="open-routine-menu"
-                            aria-label="책 읽기 더보기"><span aria-hidden="true">···</span></button>
                     </li>
-                    <li class="routine-card" data-routine-id="routine-3">
-                        <button type="button" class="routine-card__complete" data-action="complete-routine"
-                            aria-label="정기검진 완료하기">
-                            <img class="routine-card__icon" src="assets/icons/routine-icon.png" alt="">
-                            <span class="routine-card__title">정기검진</span>
-                            <span class="routine-card__schedule">매월 1일 · 오후</span>
-                        </button>
-                        <button type="button" class="routine-card__menu" data-action="open-routine-menu"
-                            aria-label="정기검진 더보기"><span aria-hidden="true">···</span></button>
-                    </li>
-                    <li class="routine-card" data-routine-id="routine-4">
-                        <button type="button" class="routine-card__complete" data-action="complete-routine"
-                            aria-label="등산 가기 완료하기">
-                            <img class="routine-card__icon" src="assets/icons/routine-icon.png" alt="">
-                            <span class="routine-card__title">등산 가기</span>
-                            <span class="routine-card__schedule">주말 · 종일</span>
-                        </button>
-                        <button type="button" class="routine-card__menu" data-action="open-routine-menu"
-                            aria-label="등산 가기 더보기"><span aria-hidden="true">···</span></button>
-                    </li>
-                </ul>
+                </template>
             </section>
             <section class="routine-section routine-section-completed">
                 <div class="section-completed">
@@ -129,48 +100,7 @@
                         <span class="section-toggle__icon" data-completed-toggle-icon aria-hidden="true">−</span>
                     </button>
                 </div>
-                <ul class="routine-list" id="completed-list">
-                    <li class="routine-card" data-routine-id="routine-5">
-                        <button type="button" class="routine-card__complete" data-action="uncomplete-routine"
-                            aria-label="물 마시기 완료 취소하기">
-                            <img class="routine-card__icon" src="assets/icons/routine-icon_complete.png" alt="">
-                            <span class="routine-card__title">물 마시기</span>
-                            <span class="routine-card__schedule">매일 · 오전</span>
-                        </button>
-                        <button type="button" class="routine-card__menu" data-action="open-routine-menu"
-                            aria-label="물 마시기 더보기"><span aria-hidden="true">···</span></button>
-                    </li>
-                    <li class="routine-card" data-routine-id="routine-6">
-                        <button type="button" class="routine-card__complete" data-action="uncomplete-routine"
-                            aria-label="책 읽기 완료 취소하기">
-                            <img class="routine-card__icon" src="assets/icons/routine-icon_complete.png" alt="">
-                            <span class="routine-card__title">책 읽기</span>
-                            <span class="routine-card__schedule">월, 수, 금 · 종일</span>
-                        </button>
-                        <button type="button" class="routine-card__menu" data-action="open-routine-menu"
-                            aria-label="책 읽기 더보기"><span aria-hidden="true">···</span></button>
-                    </li>
-                    <li class="routine-card" data-routine-id="routine-7">
-                        <button type="button" class="routine-card__complete" data-action="uncomplete-routine"
-                            aria-label="정기검진 완료 취소하기">
-                            <img class="routine-card__icon" src="assets/icons/routine-icon_complete.png" alt="">
-                            <span class="routine-card__title">정기검진</span>
-                            <span class="routine-card__schedule">매월 1일 · 오후</span>
-                        </button>
-                        <button type="button" class="routine-card__menu" data-action="open-routine-menu"
-                            aria-label="정기검진 더보기"><span aria-hidden="true">···</span></button>
-                    </li>
-                    <li class="routine-card" data-routine-id="routine-8">
-                        <button type="button" class="routine-card__complete" data-action="uncomplete-routine"
-                            aria-label="등산 가기 완료 취소하기">
-                            <img class="routine-card__icon" src="assets/icons/routine-icon_complete.png" alt="">
-                            <span class="routine-card__title">등산 가기</span>
-                            <span class="routine-card__schedule">주말 · 종일</span>
-                        </button>
-                        <button type="button" class="routine-card__menu" data-action="open-routine-menu"
-                            aria-label="등산 가기 더보기"><span aria-hidden="true">···</span></button>
-                    </li>
-                </ul>
+                <ul class="routine-list" id="completed-list"></ul>
             </section>
         </main>
     </div>

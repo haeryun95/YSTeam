@@ -29,19 +29,51 @@
     position: relative;
     padding: 20px 20px;
 }
-.planet-panel .planet-panel__border {
+.planet-panel__border {
     position: absolute;
     inset: 0;
-    width: 100%;
-    height: 100%;
+    display: grid;
+    grid-template-rows: 42px 1fr 16px;
+    color: var(--accent-cyan);
     pointer-events: none;
 }
-.planet-panel__outline {
+.planet-panel__border svg {
     fill: none;
-    stroke: var(--accent-cyan);
-    stroke-width: 4;
-    stroke-linejoin: round;
-    vector-effect: non-scaling-stroke;
+    stroke: currentColor;
+    stroke-width: 2;
+}
+
+/* 모서리와 대각선은 고정하고 직선만 늘린다. */
+.planet-panel__border-top {
+    display: grid;
+    grid-template-columns: 20px 1fr 36px 1.58fr 18px;
+}
+
+.planet-panel__border-top::before,
+.planet-panel__border-top::after {
+    content: "";
+    grid-area: 1 / 2;
+    border-top: 2px solid;
+}
+
+.planet-panel__border-top::after {
+    grid-column: 4;
+    margin-top: 22px;
+}
+
+.planet-panel__border-middle {
+    border-inline: 2px solid;
+}
+
+.planet-panel__border-bottom {
+    display: grid;
+    grid-template-columns: 16px 1fr 16px;
+}
+
+.planet-panel__border-bottom::before {
+    content: "";
+    grid-area: 1 / 2;
+    border-bottom: 2px solid;
 }
 .planet-panel__content {
     position: relative;
@@ -56,6 +88,12 @@
     right: -0.90%;
     font-size: var(--heading-sm);
     letter-spacing: -0.3px;
+    line-height: 22px;
+}
+@media (max-width: 380px) {
+    .planet-panel__content .today-label {
+        font-size: var(--body-md);
+    }
 }
 .planet-panel__content .planet-label {
     padding-left: 5px;
@@ -152,6 +190,7 @@
 }
 
 .home-routine {
+    cursor: pointer;
     display: grid;
     grid-template-columns: 40px minmax(0, 1fr) auto;
     align-items: center;
@@ -219,7 +258,7 @@
 }
 
 .home-routine.is-completed .home-routine__info {
-    opacity: 0.6;
+    color: var(--text-muted);
 }
 
 .home-routine.is-completed .home-routine__name {
@@ -329,6 +368,14 @@ html:has(.routine-manager[open]) {
     margin-bottom: 8px;
 }
 
+.routine-manager [data-active-count] {
+    color: var(--text-muted);
+}
+
+.routine-manager [data-active-count].is-full {
+    color: var(--accent-cyan);
+}
+
 .routine-manager h3 {
     font-size: var(--body-md);
     font-weight: normal;
@@ -339,7 +386,15 @@ html:has(.routine-manager[open]) {
     gap: 8px;
 }
 
-.routine-manager__list li:not([hidden]) {
+.routine-manager__list button {
+    width: 100%;
+    border: 0;
+    font: inherit;
+    color: inherit;
+    text-align: left;
+    cursor: pointer;
+    user-select: none;
+    -webkit-touch-callout: none;
     position: relative;
     display: grid;
     grid-template-columns: 20px 26% 1fr;
@@ -352,7 +407,7 @@ html:has(.routine-manager[open]) {
         calc(100% - 7px) 100%, 7px 100%, 0 calc(100% - 7px), 0 7px);
 }
 
-.routine-manager__list li::before {
+.routine-manager__list button::before {
     content: "";
     position: absolute;
     inset: 1px;
@@ -361,7 +416,7 @@ html:has(.routine-manager[open]) {
     clip-path: inherit;
 }
 
-.routine-manager__list li::after {
+.routine-manager__list button::after {
     content: "";
     grid-area: 1 / 1;
     width: 20px;
@@ -370,9 +425,33 @@ html:has(.routine-manager[open]) {
     filter: brightness(0) invert(1);
 }
 
-.routine-manager__active li::after {
+.routine-manager__active button::after {
     background-image: url("../../assets/icons/routine-icon_flie.png");
     filter: none;
+}
+
+.routine-manager__active button {
+    touch-action: none;
+    transition: transform 150ms ease;
+}
+
+.routine-manager__active button.is-dragging {
+    z-index: 1;
+    cursor: grabbing;
+    transition: none;
+}
+
+.routine-manager__active button.is-dragging::before {
+    background: color-mix(in srgb, var(--accent-cyan) 15%, var(--page-bg));
+}
+
+.routine-manager__list button:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: -5px;
+}
+
+.routine-manager__active [role="status"]:not(:empty) {
+    margin-top: 8px;
 }
 
 .routine-manager__list small {
