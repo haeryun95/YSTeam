@@ -45,8 +45,9 @@
 }
 .planet-panel__content {
     position: relative;
-    display: flex;
-    flex-direction: column;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr auto;
     flex: 1;
 }
 .planet-panel__content .today-label {
@@ -91,8 +92,7 @@
 
 .planet-panel__content .planet-view {
     width: 100%;
-    flex: 1 0 96px;
-    max-height: 300px;
+    min-height: 96px;
     margin: 20px 0;
 }
 
@@ -196,7 +196,7 @@
 }
 
 .home-routine__star {
-    width: clamp(17px, 4cqw, 13px);
+    width: 17px;
     aspect-ratio: 1;
     object-fit: contain;
     filter: brightness(0) invert(41%);
@@ -239,7 +239,7 @@
 
 @media (max-height: 639px) {
     .planet-panel__content .planet-view {
-        flex-basis: 24px;
+        min-height: 24px;
     }
 }
 
@@ -255,6 +255,16 @@
 
     .home-routine__name {
         font-size: var(--body-sm);
+    }
+}
+
+@container (max-width: 260px) {
+    .home-routine__star {
+        width: 4cqw;
+    }
+
+    .home-routine__schedule {
+        font-size: var(--caption-sm);
     }
 }
 
