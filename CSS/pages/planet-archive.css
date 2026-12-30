@@ -26,7 +26,7 @@
     inset: 0;
     border: solid transparent;
     border-width: 24px 14px 14px 125px;
-    border-image: url("../assets/icons/archive-summary-frame.svg")
+    border-image: url("../../assets/images/archive-summary-frame.svg")
         24 14 14 125 stretch;
     pointer-events: none;
 }
@@ -91,8 +91,6 @@
     display: flex;
     align-items: center;
     margin-top: -2px;
-}
-#main .summary .summary-data .discovered-planets dt {
 }
 #main .summary .summary-data .discovered-planets dd {
     margin-left: 22px;
@@ -166,19 +164,27 @@
     flex-wrap: wrap;
     gap: 12px;
 }
-
+#main .planet-list-empty {
+    margin-top: 24px;
+    text-align: center;
+    color: var(--text-main);
+    opacity: 0.3;
+}
 #main .planet-card {
     --cut: 10px;
     display: flex;
     width: calc((100% - 12px) / 2);
-    height: 220px;
+    aspect-ratio: 180 / 220;
     padding: 1.5px;
     background-color: var(--accent-cyan);
 }
 #main .planet-card .planet-link {
     --cut: 9px;
+    display: flex;
     flex: 1;
-    padding: 15px;
+    flex-direction: column;
+    min-width: 0;
+    padding: 8.5%;
     background-color: var(--page-bg);
 }
 #main .planet-card .planet-link > :not(.planet-number) {
@@ -190,7 +196,7 @@
 }
 #main .planet-card .planet-link .planet-image {
     width: 100%;
-    height: 110px;
+    flex: 1;
     margin-bottom: 14px;
     background-position: center;
     background-size: contain;
