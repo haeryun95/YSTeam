@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>main</title>
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/font.css">
+    <link rel="stylesheet" href="css/pages/home.css">
+    <!-- JS -->
+    <script defer src="js/app.js"></script>
+    <script defer src="js/services/routine-service.js"></script>
+    <script defer src="js/services/home-service.js"></script>
+    <script defer src="js/pages/home.js"></script>
+</head>
+
+<body>
+    <div id="app">
+        <div class="header"></div>
+        <main class="home-view">
+            <section class="planet-panel">
+                <div class="planet-panel__border" aria-hidden="true">
+                    <div class="planet-panel__border-top">
+                        <svg width="20" height="42">
+                            <path d="M1 42V18.16Q1 15.4 2.88 13.38L12.36 3.22Q14.42 1 17.47 1H20" />
+                        </svg>
+                        <svg width="36" height="42">
+                            <path d="M0 1H1.77Q4.15 1 6.05 2.46L30.23 21.12Q32.66 23 35.73 23H36" />
+                        </svg>
+                        <svg width="18" height="42">
+                            <path d="M0 23H1.75Q5.03 23 7.13 25.52L15.38 35.42Q17 37.36 17 39.9V42" />
+                        </svg>
+                    </div>
+                    <div class="planet-panel__border-middle"></div>
+                    <div class="planet-panel__border-bottom">
+                        <svg width="16" height="16">
+                            <path d="M1 0V1.5Q1 4.1 2.71 6.07L7.87 12.05Q10.4 15 13.66 15H16" />
+                        </svg>
+                        <svg width="16" height="16">
+                            <path d="M0 15H1.68Q4.58 15 6.63 12.95L12.95 6.63Q15 4.58 15 1.68V0" />
+                        </svg>
+                    </div>
+                </div>
+                <div class="planet-panel__content">
+                    <p class="today-label"></p>
+                    <div class="planet-label">
+                        <p>고양이 행성</p>
+                        <div class="planet-growth">
+                            <span class="planet-growth__label">행성 성장률</span>
+                            <div class="planet-growth__bar" role="progressbar" aria-label="행성 성장률" aria-valuemin="0"
+                                aria-valuemax="100" aria-valuenow="50">
+                                <span class="planet-growth__segment is-filled" aria-hidden="true"></span>
+                                <span class="planet-growth__segment is-filled" aria-hidden="true"></span>
+                                <span class="planet-growth__segment is-filled" aria-hidden="true"></span>
+                                <span class="planet-growth__segment is-filled" aria-hidden="true"></span>
+                                <span class="planet-growth__segment is-filled" aria-hidden="true"></span>
+                                <span class="planet-growth__segment is-filled" aria-hidden="true"></span>
+                                <span class="planet-growth__segment is-filled" aria-hidden="true"></span>
+                                <span class="planet-growth__segment is-filled" aria-hidden="true"></span>
+                                <span class="planet-growth__segment is-filled" aria-hidden="true"></span>
+                                <span class="planet-growth__segment is-filled" aria-hidden="true"></span>
+                                <span class="planet-growth__segment" aria-hidden="true"></span>
+                                <span class="planet-growth__segment" aria-hidden="true"></span>
+                                <span class="planet-growth__segment" aria-hidden="true"></span>
+                                <span class="planet-growth__segment" aria-hidden="true"></span>
+                                <span class="planet-growth__segment" aria-hidden="true"></span>
+                                <span class="planet-growth__segment" aria-hidden="true"></span>
+                                <span class="planet-growth__segment" aria-hidden="true"></span>
+                                <span class="planet-growth__segment" aria-hidden="true"></span>
+                                <span class="planet-growth__segment" aria-hidden="true"></span>
+                                <span class="planet-growth__segment" aria-hidden="true"></span>
+                            </div>
+                            <span class="planet-growth__value">50%</span>
+                        </div>
+                    </div>
+                    <div class="planet-view" aria-hidden="true"></div>
+                    <div class="planet-main__routine">
+                        <div class="home-routines__heading">
+                            <h2>ROUTINE</h2>
+                            <svg viewBox="0 0 300 32" preserveAspectRatio="none" aria-hidden="true">
+                                <path d="M0 31 H122 L148 10 H300" fill="none" stroke="currentColor"
+                                    stroke-width="2" vector-effect="non-scaling-stroke" />
+                            </svg>
+                            <button type="button" class="home-routines__settings" aria-label="루틴 설정"
+                                aria-haspopup="dialog" aria-controls="routine-manager">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true">
+                                    <circle cx="12" cy="12" r="7.5" />
+                                    <circle cx="12" cy="12" r="2" />
+                                    <path d="M12 1v4 M12 19v4 M1 12h4 M19 12h4 M4 4l3 3 M17 17l3 3 M4 20l3-3 M17 7l3-3" />
+                                </svg>
+                            </button>
+                        </div>
+                        <ul class="home-routines__list"></ul>
+                        <template id="home-routine-template">
+                            <li class="home-routine">
+                                <button type="button" class="home-routine__check" aria-pressed="false"></button>
+                                <div class="home-routine__info">
+                                    <p class="home-routine__name"></p>
+                                    <p class="home-routine__schedule"></p>
+                                </div>
+                                <div class="home-routine__stars" aria-hidden="true"></div>
+                            </li>
+                        </template>
+                    </div>
+                </div>
+            </section>
+        </main>
+        <nav id="nav-bottom" aria-label="하단 메뉴"></nav>
+    </div>
+
+    <dialog class="routine-manager" id="routine-manager" aria-labelledby="routine-manager-title">
+        <header class="routine-manager__header">
+            <form method="dialog">
+                <button type="submit" aria-label="홈으로 돌아가기" autofocus>
+                    <svg width="12" height="18" viewBox="0 0 12 18" aria-hidden="true">
+                        <path d="M10 2 3 9l7 7" fill="none" stroke="currentColor" stroke-width="2" />
+                    </svg>
+                </button>
+            </form>
+            <h2 id="routine-manager-title">목록 관리</h2>
+        </header>
+        <section class="routine-manager__active">
+            <div class="routine-manager__heading">
+                <h3>활성화 목록</h3>
+                <span data-active-count aria-live="polite"></span>
+            </div>
+            <ul class="routine-manager__list" data-active-list></ul>
+            <p role="status"></p>
+        </section>
+        <section>
+            <div class="routine-manager__heading">
+                <h3>비활성화</h3>
+                <label class="routine-manager__filter">
+                    <select aria-label="비활성화 루틴 태그">
+                        <option value="">전체</option>
+                    </select>
+                </label>
+            </div>
+            <ul class="routine-manager__list" data-inactive-list></ul>
+        </section>
+    </dialog>
+</body>
+
+</html>

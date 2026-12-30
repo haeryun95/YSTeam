@@ -69,9 +69,28 @@ const RoutineTagService = (() => {
 })();
 
 // 현재 샘플 루틴의 완료 상태를 저장한다. 서버 도입 시 이 구현을 교체한다.
+// 등록 API 연결 전 두 화면에서 사용하는 루틴 목록
+const routineTypes = [
+    { name: "물 마시기", schedule: "매일 · 오전", goal: 7 },
+    { name: "책 읽기", schedule: "월, 수, 금 · 종일", goal: 3 },
+    { name: "정기검진", schedule: "매월 1일 · 오후", goal: 1 },
+    { name: "등산 가기", schedule: "주말 · 종일", goal: 2 },
+];
+
+const routineCatalog = [
+    { id: "routine-1", ...routineTypes[0], tagIds: ["tag-1"] },
+    { id: "routine-2", ...routineTypes[1], tagIds: ["tag-2"] },
+    { id: "routine-3", ...routineTypes[2], tagIds: ["tag-3"] },
+    { id: "routine-4", ...routineTypes[3], tagIds: ["tag-4"] },
+    { id: "routine-5", ...routineTypes[0], tagIds: ["tag-1"] },
+    { id: "routine-6", ...routineTypes[1], tagIds: ["tag-2"] },
+    { id: "routine-7", ...routineTypes[2], tagIds: ["tag-3"] },
+    { id: "routine-8", ...routineTypes[3], tagIds: ["tag-4"] },
+];
+
 const RoutineProgressService = (() => {
     const storageKey = "ysteam.routine.progress.v1";
-    const validIds = new Set(Array.from({ length: 8 }, (_, index) => `routine-${index + 1}`));
+    const validIds = new Set(routineCatalog.map(({ id }) => id));
 
     function readCompletedIds() {
         const saved = localStorage.getItem(storageKey);
@@ -117,22 +136,15 @@ const RoutineProgressService = (() => {
 })();
 
 const RoutineService = {
+    getRoutines() {
+        return routineCatalog;
+    },
     /** 서버 연동 전 샘플 분류. 태그 이름/순서 대신 고유 ID로 연결한다. */
     async getRoutineIdsByTag({ tagId = null } = {}) {
         if (tagId !== null && (typeof tagId !== "string" || !tagId)) {
             return { status: "error", data: null, error: { message: "선택한 태그를 확인해 주세요." } };
         }
-        const mockRoutineTags = [
-            { id: "routine-1", tagIds: ["tag-1"] },
-            { id: "routine-2", tagIds: ["tag-2"] },
-            { id: "routine-3", tagIds: ["tag-3"] },
-            { id: "routine-4", tagIds: ["tag-4"] },
-            { id: "routine-5", tagIds: ["tag-1"] },
-            { id: "routine-6", tagIds: ["tag-2"] },
-            { id: "routine-7", tagIds: ["tag-3"] },
-            { id: "routine-8", tagIds: ["tag-4"] },
-        ];
-        const routineIds = tagId === null ? null : mockRoutineTags
+        const routineIds = tagId === null ? null : routineCatalog
             .filter((routine) => routine.tagIds.includes(tagId)).map((routine) => routine.id);
         return { status: "success", data: { routineIds }, error: null };
     },
